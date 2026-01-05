@@ -1,0 +1,1370 @@
+{
+  "info": {
+    "name": "Agritech API - COMPLETE v2.0",
+    "description": "Complete API Collection with Driver Marketplace System\n\nFeatures:\n- Address Management\n- Wallet & Payment\n- Cart System\n- Shipping Estimates (3 types)\n- Order & Checkout\n- **Driver Marketplace** (NEW!)\n  - Driver Routes\n  - Shipping Requests\n  - Smart Matching\n\nBase URL: http://localhost:3000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "driver_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "order_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "address_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "route_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "request_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Health & Public",
+      "description": "Public endpoints that don't require authentication",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Check API health and database connection"
+          }
+        },
+        {
+          "name": "Get Vehicles (Public)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vehicles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles"
+              ]
+            },
+            "description": "Get list of available vehicle types with capacity and pricing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Authentication",
+      "description": "User registration and login endpoints",
+      "item": [
+        {
+          "name": "Register Buyer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"token\", jsonData.data.token);",
+                  "    console.log(\"Token saved:\", jsonData.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Buyer\",\n  \"email\": \"buyer@test.com\",\n  \"password\": \"password123\",\n  \"phone\": \"081234567890\",\n  \"role\": \"buyer\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register"
+              ]
+            },
+            "description": "Register new buyer account. Auto-saves token."
+          }
+        },
+        {
+          "name": "Register Driver",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"driver_token\", jsonData.data.token);",
+                  "    console.log(\"Driver token saved:\", jsonData.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Driver John\",\n  \"email\": \"driver@test.com\",\n  \"password\": \"password123\",\n  \"phone\": \"081234567891\",\n  \"role\": \"driver\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register"
+              ]
+            },
+            "description": "Register new driver account. Auto-saves driver_token."
+          }
+        },
+        {
+          "name": "Register Petani (Seller)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pak Tani\",\n  \"email\": \"petani@test.com\",\n  \"password\": \"password123\",\n  \"phone\": \"081234567892\",\n  \"role\": \"petani\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Buyer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"token\", jsonData.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"buyer@test.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Driver",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"driver_token\", jsonData.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"driver@test.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Addresses",
+      "description": "Manage user addresses (pickup/delivery locations)",
+      "item": [
+        {
+          "name": "Create Address",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"address_id\", jsonData.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"Home\",\n  \"full_address\": \"Jl. Sudirman No. 123, Jakarta Pusat\",\n  \"city\": \"Jakarta\",\n  \"district\": \"Tanah Abang\",\n  \"province\": \"DKI Jakarta\",\n  \"postal_code\": \"10270\",\n  \"latitude\": -6.2088,\n  \"longitude\": 106.8456,\n  \"is_default\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/addresses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addresses"
+              ]
+            },
+            "description": "Create new address. Auto-saves address_id."
+          }
+        },
+        {
+          "name": "Get My Addresses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/addresses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addresses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Address by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/addresses/{{address_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addresses",
+                "{{address_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Address",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"Office\",\n  \"full_address\": \"Jl. Gatot Subroto No. 456\",\n  \"latitude\": -6.2298,\n  \"longitude\": 106.8301\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/addresses/{{address_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addresses",
+                "{{address_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Set Default Address",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/addresses/{{address_id}}/set-default",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addresses",
+                "{{address_id}}",
+                "set-default"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Address",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/addresses/{{address_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addresses",
+                "{{address_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Wallet & Payment",
+      "description": "Digital wallet for top-up and payments",
+      "item": [
+        {
+          "name": "Get Wallet Balance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/wallet",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wallet"
+              ]
+            },
+            "description": "Auto-creates wallet if not exists"
+          }
+        },
+        {
+          "name": "Top Up Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 500000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/wallet/topup",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wallet",
+                "topup"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Transaction History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/wallet/transactions?page=1&limit=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wallet",
+                "transactions"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pay Order with Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/orders/{{order_id}}/pay",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "{{order_id}}",
+                "pay"
+              ]
+            },
+            "description": "Deduct order amount from wallet balance"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Products",
+      "item": [
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products?page=1&limit=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Product Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Product (Petani)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kentang Dieng Premium\",\n  \"description\": \"Kentang segar dari pegunungan Dieng\",\n  \"price_per_kg\": 15000,\n  \"available_qty\": 100\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Cart",
+      "description": "Shopping cart management",
+      "item": [
+        {
+          "name": "Get My Cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Item to Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": 1,\n  \"quantity\": 10\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cart/items",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                "items"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Cart Item",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 15\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cart/items/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                "items",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove Cart Item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart/items/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                "items",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Clear Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Shipping Estimates",
+      "description": "Get shipping cost estimates (3 methods)",
+      "item": [
+        {
+          "name": "Estimate by Coordinates",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origin_lat\": -7.5,\n  \"origin_lon\": 110.0,\n  \"dest_lat\": -6.9,\n  \"dest_lon\": 110.4,\n  \"weight\": 30,\n  \"delivery_date\": \"2025-12-29\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/shipping/estimate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shipping",
+                "estimate"
+              ]
+            },
+            "description": "Original method using lat/lon coordinates"
+          }
+        },
+        {
+          "name": "Estimate by Address IDs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origin_address_id\": 1,\n  \"destination_address_id\": 2,\n  \"weight\": 30,\n  \"delivery_date\": \"2025-12-29\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/shipping/estimate-by-address",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shipping",
+                "estimate-by-address"
+              ]
+            },
+            "description": "NEW! Use saved address IDs"
+          }
+        },
+        {
+          "name": "Quick Estimate by Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": 1,\n  \"destination_address_id\": 2,\n  \"quantity\": 30,\n  \"delivery_date\": \"2025-12-29\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/shipping/estimate-by-product",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shipping",
+                "estimate-by-product"
+              ]
+            },
+            "description": "NEW! Get total price (product + shipping)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Orders & Checkout",
+      "item": [
+        {
+          "name": "Checkout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"order_id\", jsonData.data.order_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 30\n    }\n  ],\n  \"delivery_address_id\": 1,\n  \"expected_delivery\": \"2025-12-29\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/checkout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "checkout"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Order Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/orders/{{order_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "{{order_id}}",
+                "status"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - DRIVER ROUTES (NEW!)",
+      "description": "🚛 Driver marketplace - register routes and accept shipping requests",
+      "item": [
+        {
+          "name": "Register Route",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"route_id\", jsonData.data.id);",
+                  "    console.log(\"Route ID:\", jsonData.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{driver_token}}",
+                "description": "Use driver token!"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicle_type\": \"PICKUP\",\n  \"origin_lat\": -7.5,\n  \"origin_long\": 110.0,\n  \"origin_address\": \"Wonosobo, Jawa Tengah\",\n  \"dest_lat\": -6.2,\n  \"dest_long\": 106.8,\n  \"dest_address\": \"Jakarta Pusat\",\n  \"departure_time\": \"2025-12-26 08:00\",\n  \"estimated_arrival\": \"2025-12-26 18:00\",\n  \"min_price_per_kg\": 2000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/driver/routes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "driver",
+                "routes"
+              ]
+            },
+            "description": "Driver registers available route with vehicle capacity.\nAuto-saves route_id.\n\nResponse includes:\n- max_capacity_kg (from vehicle type)\n- current_load_kg (starts at 0)\n- available_kg (capacity - load)"
+          }
+        },
+        {
+          "name": "Get My Routes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{driver_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/driver/routes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "driver",
+                "routes"
+              ]
+            },
+            "description": "List all routes created by this driver"
+          }
+        },
+        {
+          "name": "Get Route Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{driver_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/driver/routes/{{route_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "driver",
+                "routes",
+                "{{route_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Find Matching Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{driver_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/driver/routes/{{route_id}}/available-requests",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "driver",
+                "routes",
+                "{{route_id}}",
+                "available-requests"
+              ]
+            },
+            "description": "Get list of shipping requests that match this route.\n\nEach match includes:\n- match_score (0-100)\n- estimated_price\n- weight_kg\n- pickup/delivery addresses\n- pickup time window"
+          }
+        },
+        {
+          "name": "Accept Shipping Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{driver_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/driver/routes/{{route_id}}/accept-request/{{request_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "driver",
+                "routes",
+                "{{route_id}}",
+                "accept-request",
+                "{{request_id}}"
+              ]
+            },
+            "description": "Driver accepts a buyer's shipping request.\n\nSystem will:\n1. Create RouteAssignment\n2. Update route capacity (current_load += request weight)\n3. Update request status to ACCEPTED\n4. Calculate agreed price"
+          }
+        },
+        {
+          "name": "Update Route",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{driver_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"min_price_per_kg\": 2500,\n  \"departure_time\": \"2025-12-26 09:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/driver/routes/{{route_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "driver",
+                "routes",
+                "{{route_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Route",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{driver_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/driver/routes/{{route_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "driver",
+                "routes",
+                "{{route_id}}"
+              ]
+            },
+            "description": "Cannot delete route with active assignments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - SHIPPING REQUESTS (NEW!)",
+      "description": "📦 Buyer marketplace - post shipping needs and find drivers",
+      "item": [
+        {
+          "name": "Create Request (Coordinates)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"request_id\", jsonData.data.id);",
+                  "    console.log(\"Request ID:\", jsonData.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pickup_lat\": -7.5,\n  \"pickup_long\": 110.0,\n  \"pickup_address\": \"Desa Dieng, Wonosobo\",\n  \"dest_lat\": -6.2,\n  \"dest_long\": 106.8,\n  \"dest_address\": \"Jakarta Pusat\",\n  \"weight_kg\": 50,\n  \"max_budget\": 150000,\n  \"pickup_time_start\": \"2025-12-26 08:00\",\n  \"pickup_time_end\": \"2025-12-26 12:00\",\n  \"expected_delivery\": \"2025-12-27 15:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/shipping-requests",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shipping-requests"
+              ]
+            },
+            "description": "Create shipping request using coordinates"
+          }
+        },
+        {
+          "name": "Create Request (Address IDs)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"request_id\", jsonData.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pickup_address_id\": 1,\n  \"destination_address_id\": 2,\n  \"weight_kg\": 50,\n  \"max_budget\": 150000,\n  \"pickup_time_start\": \"2025-12-26 08:00\",\n  \"pickup_time_end\": \"2025-12-26 12:00\",\n  \"expected_delivery\": \"2025-12-27 15:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/shipping-requests",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shipping-requests"
+              ]
+            },
+            "description": "NEW! Create using saved address IDs (easier for buyers)"
+          }
+        },
+        {
+          "name": "Get My Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shipping-requests",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shipping-requests"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Request Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shipping-requests/{{request_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shipping-requests",
+                "{{request_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Find Matching Routes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shipping-requests/{{request_id}}/available-routes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shipping-requests",
+                "{{request_id}}",
+                "available-routes"
+              ]
+            },
+            "description": "Get list of driver routes that match this request.\n\nEach match includes:\n- match_score (0-100, higher is better)\n- estimated_price\n- deviation_km (route detour distance)\n- available_kg (remaining capacity)\n- vehicle_type\n- departure_time"
+          }
+        },
+        {
+          "name": "Accept Driver Route",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shipping-requests/{{request_id}}/accept-route/{{route_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shipping-requests",
+                "{{request_id}}",
+                "accept-route",
+                "{{route_id}}"
+              ]
+            },
+            "description": "Buyer accepts a driver's route.\n\nSame flow as driver accepting request."
+          }
+        },
+        {
+          "name": "Update Request",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"max_budget\": 180000,\n  \"pickup_time_end\": \"2025-12-26 14:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/shipping-requests/{{request_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shipping-requests",
+                "{{request_id}}"
+              ]
+            },
+            "description": "Can only update OPEN requests"
+          }
+        },
+        {
+          "name": "Delete Request",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shipping-requests/{{request_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shipping-requests",
+                "{{request_id}}"
+              ]
+            },
+            "description": "Can only delete OPEN requests"
+          }
+        }
+      ]
+    }
+  ]
+}
