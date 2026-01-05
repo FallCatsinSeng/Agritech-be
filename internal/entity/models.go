@@ -58,7 +58,7 @@ type User struct {
 	Name      string         `json:"name"`
 	Email     string         `gorm:"uniqueIndex" json:"email"`
 	Password  string         `json:"-"`
-	Phone     string         `json:"phone"`
+	Phone     string         `json:"phone_number"`
 	Role      string         `json:"role"`
 	Addresses []Address      `gorm:"foreignKey:UserID" json:"addresses"`
 	Wallet    Wallet         `gorm:"foreignKey:UserID" json:"wallet"`

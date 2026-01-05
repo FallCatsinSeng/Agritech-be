@@ -39,7 +39,7 @@
   "name": "string",           // Required, user's full name
   "email": "string",          // Required, unique email
   "password": "string",       // Required, min 6 characters
-  "phone": "string",          // Required, phone number
+  "phone_number": "string",   // Required, phone number
   "role": "string"            // Required, enum: "buyer", "driver", "petani"
 }
 ```
@@ -53,7 +53,7 @@
     "id": "uuid",
     "name": "string",
     "email": "string",
-    "phone": "string",
+    "phone_number": "string",
     "role": "string",
     "token": "jwt_token_string",
     "created_at": "2025-12-26T00:00:00Z"
@@ -69,7 +69,7 @@ curl -X POST http://localhost:3000/api/v1/register \
     "name": "John Buyer",
     "email": "buyer@test.com",
     "password": "password123",
-    "phone": "081234567890",
+    "phone_number": "081234567890",
     "role": "buyer"
   }'
 ```
@@ -105,7 +105,7 @@ curl -X POST http://localhost:3000/api/v1/register \
     "id": "uuid",
     "name": "string",
     "email": "string",
-    "phone": "string",
+    "phone_number": "string",
     "role": "string",
     "token": "jwt_token_string"
   }
@@ -486,7 +486,7 @@ curl -X POST http://localhost:3000/api/v1/login \
           "id": "uuid",
           "name": "Pak Tani",
           "email": "petani@test.com",
-          "phone": "081234567892",
+          "phone_number": "081234567892",
           "role": "petani"
         },
         "name": "Kentang Dieng Premium",
@@ -538,7 +538,7 @@ curl -X POST http://localhost:3000/api/v1/login \
       "id": "uuid",
       "name": "Pak Tani",
       "email": "petani@test.com",
-      "phone": "081234567892",
+      "phone_number": "081234567892",
       "role": "petani"
     },
     "name": "Kentang Dieng Premium",
@@ -991,7 +991,7 @@ curl -X POST http://localhost:3000/api/v1/login \
     "tracking_info": {
       "driver": {
         "name": "Driver John",
-        "phone": "081234567891",
+        "phone_number": "081234567891",
         "vehicle_type": "PICKUP",
         "vehicle_no": "B 1234 XYZ"
       },
@@ -1108,7 +1108,7 @@ total_cost = base_fare + (distance_km * rate_per_km) + (weight_kg * rate_per_kg)
     "driver_id": "uuid",
     "driver": {
       "name": "Driver John",
-      "phone": "081234567891"
+      "phone_number": "081234567891"
     },
     "vehicle_type": "PICKUP",
     "max_capacity_kg": 500.0,
@@ -1238,7 +1238,7 @@ total_cost = base_fare + (distance_km * rate_per_km) + (weight_kg * rate_per_kg)
         "request_id": "uuid",
         "user": {
           "name": "John Buyer",
-          "phone": "081234567890"
+          "phone_number": "081234567890"
         },
         "pickup_lat": -7.5,
         "pickup_long": 110.0,
@@ -1503,7 +1503,7 @@ total_cost = base_fare + (distance_km * rate_per_km) + (weight_kg * rate_per_kg)
     "user_id": "uuid",
     "user": {
       "name": "John Buyer",
-      "phone": "081234567890"
+      "phone_number": "081234567890"
     },
     "pickup_lat": -7.5,
     "pickup_long": 110.0,
@@ -1544,7 +1544,7 @@ total_cost = base_fare + (distance_km * rate_per_km) + (weight_kg * rate_per_kg)
         "route_id": "uuid",
         "driver": {
           "name": "Driver John",
-          "phone": "081234567891",
+          "phone_number": "081234567891",
           "rating": 4.8
         },
         "vehicle_type": "PICKUP",
@@ -1588,7 +1588,7 @@ total_cost = base_fare + (distance_km * rate_per_km) + (weight_kg * rate_per_kg)
     "route_id": "uuid",
     "driver": {
       "name": "Driver John",
-      "phone": "081234567891"
+      "phone_number": "081234567891"
     },
     "agreed_price": 100000.00,
     "pickup_time": "2025-12-26T08:00:00Z",
@@ -1668,7 +1668,7 @@ Same as driver accepting request (creates RouteAssignment, updates capacities)
   "id": "uuid",
   "name": "string",
   "email": "string",
-  "phone": "string",
+  "phone_number": "string",
   "role": "string"         // "buyer", "driver", "petani", "admin"
 }
 ```
